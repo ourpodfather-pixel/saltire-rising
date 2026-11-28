@@ -6508,7 +6508,7 @@ function coverLayer(t,zf){
  const k=Math.floor(Math.log2(22/V.z));let cs=Math.pow(2,k);while(cs*V.z<15)cs*=2;while(cs*V.z>31)cs/=2;
  const key=[Math.round(V.x),Math.round(V.y),Math.round(V.z*1000),m,V.cw,V.ch].join('|');
  if(!LCV){LCV=document.createElement('canvas')}
- if(key!==LCk){LCk=key;FARM.length=0;LCV.width=V.cw;LCV.height=V.ch;const c=LCV.getContext('2d');
+ if(key!==LCk){LCk=key;FARM.length=0;const c=LCV.getContext('2d');if(LCV.width!==V.cw||LCV.height!==V.ch){LCV.width=V.cw;LCV.height=V.ch}else c.clearRect(0,0,V.cw,V.ch);
   const i0=Math.floor((-V.x/V.z)/cs)-1,i1=Math.ceil(((V.cw-V.x)/V.z)/cs)+1,j0=Math.floor((-V.y/V.z)/cs)-1,j1=Math.ceil(((V.ch-V.y)/V.z)/cs)+1;
   const urban=new Set();for(const tw of G.towns){const r=(tw.tier===1?22:tw.tier===2?12:6)/cs,ci=Math.floor(tw.x/cs),cj=Math.floor(tw.y/cs),n=Math.ceil(r);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(a*a+b*b<=r*r)urban.add((ci+a)*100003+(cj+b))}
   const px=cs*V.z,kk=k+50;
@@ -6586,7 +6586,7 @@ drawHouses=function(t,zf){
   // campaign: Yes posters, flags and branch office for your ground game
   const L=orgFlagLvl(tw);
   if(L>0){const wv=Math.sin(t*4+ti)*1.4;
-   for(let q=0;q<L*2;q++){const h=T.b[(q*7)%T.b.length],x=p[0]+h.x*u,y=p[1]+h.y*u-h.h*U*2.1;ctx.strokeStyle='#e8eefb';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-6);ctx.stroke();saltireMini(x,y-6,6,4,wv*(q%2?1:-1)*.4)}
+   for(let q=0;q<L*2&&T.b.length;q++){const h=T.b[(q*7)%T.b.length],x=p[0]+h.x*u,y=p[1]+h.y*u-h.h*U*2.1;ctx.strokeStyle='#e8eefb';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-6);ctx.stroke();saltireMini(x,y-6,6,4,wv*(q%2?1:-1)*.4)}
    if(L>=2){const bx=p[0]+T.of[0]*u,by=p[1]+T.of[1]*u,s=Math.max(5,u*1.05);ctx.fillStyle='#e9e2d0';ctx.fillRect(bx-s,by-s*.9,s*2,s*.9);ctx.fillStyle='#1d58b8';ctx.beginPath();ctx.moveTo(bx-s*1.1,by-s*.9);ctx.lineTo(bx,by-s*1.7);ctx.lineTo(bx+s*1.1,by-s*.9);ctx.closePath();ctx.fill();ctx.fillStyle='#ffd27a';ctx.fillRect(bx-s*.25,by-s*.55,s*.5,s*.55);ctx.strokeStyle='#e8eefb';ctx.beginPath();ctx.moveTo(bx,by-s*1.7);ctx.lineTo(bx,by-s*2.6);ctx.stroke();saltireMini(bx,by-s*2.6,s*.9,s*.6,wv*.5)}
    if(L>=3){ctx.strokeStyle='rgba(240,182,72,.9)';ctx.lineWidth=1;const bcx=p[0]+T.bu[0]*u,hw=T.R0*u*.28,y0=p[1]+T.bu[1]*u;ctx.beginPath();ctx.moveTo(bcx-hw,y0);ctx.quadraticCurveTo(bcx,y0+u*1.2,bcx+hw,y0);ctx.stroke();for(let q=0;q<9;q++){const f=q/8,x=bcx-hw+f*hw*2,y=y0+Math.sin(f*Math.PI)*u*.9;ctx.fillStyle=q%3===0?'#ff9d92':q%3===1?'#8cc4ff':'#fff';ctx.fillRect(x-1.5,y,3,3)}}
    if(L>=4&&zf>3.4){for(let q=0;q<10;q++){const ang=t*.2+q*.63,x=p[0]+T.of[0]*u+Math.cos(ang)*u*1.6,y=p[1]+T.of[1]*u+u*1.4+Math.sin(ang*2)*u*.4;ctx.fillStyle=q%2?'#1d58b8':'#fff';ctx.fillRect(x,y-3,2,3.4)}}}
